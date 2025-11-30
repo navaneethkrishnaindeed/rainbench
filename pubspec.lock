@@ -148,7 +148,7 @@ packages:
       path: "C:\\Users\\navaneeth.krishna\\Music\\target_state_management\\source\\pipe_x"
       relative: false
     source: path
-    version: "1.5.0"
+    version: "1.6.0"
   provider:
     dependency: transitive
     description:

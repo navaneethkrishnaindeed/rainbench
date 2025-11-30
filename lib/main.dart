@@ -1,4 +1,4 @@
-// ignore_for_file: lines_longer_than_80_chars, prefer_const_constructors, inference_failure_on_instance_creation
+// ignore_for_file: lines_longer_than_80_chars, prefer_const_constructors, inference_failure_on_instance_creation, avoid_print
 
 import 'dart:async';
 
@@ -37,15 +37,15 @@ class ToolBar extends StatefulWidget {
   const ToolBar({super.key});
 
   static const rainDropCounts = {
-    500: '500',
-    5000: '5k',
     10000: '10k',
     20000: '20k',
+    30000: '30k',
+    40000: '40k',
+    50000: '50k',
+    60000: '75k',
     100000: '100k',
   };
   static const bucketCapacities = {
-    5000: '5k',
-    15000: '15k',
     20000: '20k',
     30000: '30k',
     50000: '50k',
@@ -123,6 +123,17 @@ class _ToolBarState extends State<ToolBar> {
                             .toStringAsFixed(2);
 
                     showBeacon.value = false; // Hide widgets first
+
+                    // Print results to console
+                    print('\n${'=' * 60}\n');
+                    print(
+                        'BENCHMARK RESULT: ${currentObservable.peek().type.name}');
+                    print('${'=' * 60}\n');
+                    print('Raindrops: ${rainDropCount.peek()}\n');
+                    print('Bucket Capacity: ${_bucketCapacity.peek()}\n');
+                    print('Time: $tookSeconds seconds\n');
+                    print('Throughput: $raindropsPerSecond drops/sec\n');
+                    print('${'=' * 60}\n');
 
                     // Defer dispose to avoid disposing during notifyListeners
                     Future.microtask(obs.dispose);
