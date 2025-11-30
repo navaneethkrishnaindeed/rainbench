@@ -1,0 +1,29 @@
+name: rainbench
+description: Flutter benchmark for reactive libraries
+version: 1.0.0+2
+publish_to: none
+
+environment:
+    sdk: ">=3.1.0 <4.0.0"
+
+dependencies:
+    bloc: ^8.1.4
+    context_watch: 3.1.1
+    flutter:
+        sdk: flutter
+    flutter_bloc: ^8.1.6
+    flutter_mobx: 2.2.1+1
+    flutter_riverpod: ^2.5.1
+    flutter_solidart: 1.7.1
+    mobx: 2.3.3+2
+    pipe_x:
+        path: C:/Users/navaneeth.krishna/Music/target_state_management/source/pipe_x
+    riverpod: ^2.5.1
+    signals: 5.0.0
+    state_beacon: 0.45.0
+
+dev_dependencies:
+    very_good_analysis: ^5.1.0
+
+flutter:
+    uses-material-design: true

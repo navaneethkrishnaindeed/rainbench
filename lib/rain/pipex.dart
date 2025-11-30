@@ -1,0 +1,40 @@
+part of 'rain.dart';
+
+class PipeXRain extends StatelessWidget {
+  const PipeXRain({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    return Stack(
+      children: [
+        // Cloud at top
+        Clouds(screenWidth: screenWidth),
+        const Progress(),
+
+        // Raining drops based on pipe position
+        for (int i = 0; i < rainDropCount.peek(); i++)
+          px.Sink(
+            pipe: pipexObservable.pipe,
+            builder: (ctx, val) {
+              final startingLeftOffset = (screenWidth - totalRowWidth) / 2;
+              final row = i ~/ columns;
+              final col = i % columns;
+
+              return Positioned(
+                left: startingLeftOffset + col * (dropWidth + dropSpacing),
+                top: initialTopOffset +
+                    row * dropSpacing +
+                    200.0 * (1 + (val * .1)),
+                child: const Icon(
+                  Icons.water_drop,
+                  size: dropWidth,
+                  color: Colors.blue,
+                ),
+              );
+            },
+          ),
+      ],
+    );
+  }
+}
